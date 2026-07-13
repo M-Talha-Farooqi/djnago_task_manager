@@ -1,0 +1,35 @@
+<!-- tasks/templates/tasks/task_list.html - UPDATED -->
+{% extends 'tasks/base.html' %}
+
+{% block title %}My Tasks{% endblock %}
+
+{% block content %}
+    <h1>My Tasks</h1>
+    
+    <p>Total: {{ total_count }} | Completed: {{ completed_count }}</p>
+    
+    {% if tasks %}
+        {% for task in tasks %}
+            <div class="task-item {% if task.completed %}completed{% else %}pending{% endif %}">
+                <h3>{{ task.title }}</h3>
+                
+                {% if task.completed %}
+                    <span style="color: green;">✓ Done</span>
+                {% else %}
+                    <span style="color: orange;">⧗ Pending</span>
+                {% endif %}
+                
+                <p>{{ task.description|default:"No description provided" }}</p>
+                
+                <small>
+                    Created: {{ task.created_at|date:"M d, Y" }}
+                    {% if task.category %}
+                        | Category: {{ task.category.name }}
+                    {% endif %}
+                </small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No tasks yet. Create your first task in the admin panel!</p>
+    {% endif %}
+{% endblock %}

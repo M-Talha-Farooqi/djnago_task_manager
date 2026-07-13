@@ -1,0 +1,58 @@
+<!-- tasks/templates/tasks/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Task Manager{% endblock %}</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        nav {
+            background: #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        .task-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .completed {
+            background-color: #d4edda;
+        }
+        .pending {
+            background-color: #fff3cd;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <a href="{% url 'tasks:task_list' %}">Home</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+    
+    <main>
+        {% block content %}
+        <!-- Child templates insert content here -->
+        {% endblock %}
+    </main>
+    
+    <footer>
+        <p>© 2024 Task Manager</p>
+    </footer>
+</body>
+</html>
